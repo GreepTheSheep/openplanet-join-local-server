@@ -4,8 +4,13 @@ string port = "2350";
 
 string errorTxt = "";
 
+bool hasPermissions() {
+    return Permissions::FindLocalServer();
+}
+
 void RenderMenu()
 {
+    if (!hasPermissions()) return;
 	if(UI::MenuItem(Icons::Server + " Join Server by IP address", "", window_open)) {
 		window_open = !window_open;
 	}
@@ -41,7 +46,7 @@ void RenderInterface() {
             UI::Text("\\$f00"+Icons::Info+"\\$z Only local (private) IP addresses are permitted, because of the game limitations.");
             ip = UI::InputText("IP address", ip, UI::InputTextFlags(UI::InputTextFlags::AutoSelectAll));
             port = UI::InputText("Port", port, UI::InputTextFlags(UI::InputTextFlags::AutoSelectAll));
-            if (UI::Button("Join")) {
+            if (hasPermissions() && UI::Button("Join")) {
                 if(ip != "") {
                     if (Regex::IsMatch(ip, "^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$", Regex::Flags(Regex::Flags::CaseInsensitive | Regex::Flags::ECMAScript))){
                         if (
