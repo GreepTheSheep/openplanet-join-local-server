@@ -5,7 +5,13 @@ string port = "2350";
 string errorTxt = "";
 
 bool hasPermissions() {
+#if TMNEXT
     return Permissions::FindLocalServer();
+#elif MP4
+    return true;
+#else
+    return false;
+#endif
 }
 
 void RenderMenu()
