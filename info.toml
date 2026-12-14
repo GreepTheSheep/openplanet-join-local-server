@@ -3,5 +3,5 @@ name = "Join Server by IP address"
 author = "Greep"
 category = "Utilities"
 siteid = 90
-version = "1.3"
+version = "1.4"
 perms = "paid"
